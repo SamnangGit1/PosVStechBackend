@@ -208,17 +208,21 @@ namespace Eletronic_Api.Controllers
             user.UserTime = DateTime.Now;
             _context.SaveChanges();
 
-            // Behind a reverse proxy, RemoteIpAddress is the proxy/container IP. The
-            // first X-Forwarded-For value is the original client IP used for location.
             var forwardedFor = HttpContext.Request.Headers["X-Forwarded-For"].FirstOrDefault();
             var ipAddress = !string.IsNullOrWhiteSpace(forwardedFor)
                 ? forwardedFor.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries).FirstOrDefault() ?? "Unknown"
                 : HttpContext.Connection.RemoteIpAddress?.ToString() ?? "Unknown";
             var userAgent = HttpContext.Request.Headers["User-Agent"].ToString() ?? "Unknown";
-            var locationInfo = await _telegramService.ResolveLocationAsync(ipAddress);
-            // Use one server-side lookup for both the security alert and audit record.
-            var location = locationInfo.location;
-            var mapUrl = locationInfo.mapUrl;
+            
+            var location = request.Location;
+            var mapUrl = request.MapUrl;
+
+            if (string.IsNullOrEmpty(location) || string.IsNullOrEmpty(mapUrl))
+            {
+                var locationInfo = await _telegramService.ResolveLocationAsync(ipAddress);
+                location = locationInfo.location;
+                mapUrl = locationInfo.mapUrl;
+            }
 
             _context.LoginActivities.Add(new LoginActivity
             {
