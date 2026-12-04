@@ -49,9 +49,6 @@
 		<PackageReference Include="MailKit" Version="4.12.1" />
 		<PackageReference Include="MimeKit" Version="4.12.0" />
 
-		<!-- Google -->
-		<PackageReference Include="Google.Apis.Auth" Version="1.70.0" />
-
 		<!-- Docker tooling -->
 		<PackageReference Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" Version="1.22.1" />
 

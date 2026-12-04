@@ -70,6 +70,7 @@ builder.Services.AddHttpClient<ITelegramNotificationService, TelegramNotificatio
     client.Timeout = TimeSpan.FromSeconds(15);
 });
 builder.Services.AddHostedService<StockAlertBackgroundService>();
+builder.Services.AddHostedService<DatabaseBackupService>();
 
 builder.Services.AddAuthorization();
 

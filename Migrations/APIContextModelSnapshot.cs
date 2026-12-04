@@ -516,6 +516,52 @@ namespace Eletronic_Api.Migrations
                     b.ToTable("PurchaseDetails");
                 });
 
+            modelBuilder.Entity("Eletronic_Api.Model.SalaryDetail", b =>
+                {
+                    b.Property<int>("SalaryDetailID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("SalaryDetailID"));
+
+                    b.Property<decimal>("Bonus")
+                        .HasColumnType("decimal(65,30)");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int>("EmployeeID")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Month")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Note")
+                        .HasColumnType("longtext");
+
+                    b.Property<decimal>("SalaryOfMonth")
+                        .HasColumnType("decimal(65,30)");
+
+                    b.Property<decimal>("TotalSalary")
+                        .HasColumnType("decimal(65,30)");
+
+                    b.Property<DateTime>("UpdatedDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int>("Year")
+                        .HasColumnType("int");
+
+                    b.Property<string>("uuid")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.HasKey("SalaryDetailID");
+
+                    b.HasIndex("EmployeeID");
+
+                    b.ToTable("salarydetail", (string)null);
+                });
+
             modelBuilder.Entity("Eletronic_Api.Model.Sale", b =>
                 {
                     b.Property<int>("SaleID")
@@ -834,6 +880,17 @@ namespace Eletronic_Api.Migrations
                     b.Navigation("Product");
 
                     b.Navigation("Purchase");
+                });
+
+            modelBuilder.Entity("Eletronic_Api.Model.SalaryDetail", b =>
+                {
+                    b.HasOne("Eletronic_Api.Model.Staff", "Employee")
+                        .WithMany()
+                        .HasForeignKey("EmployeeID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Employee");
                 });
 
             modelBuilder.Entity("Eletronic_Api.Model.Sale", b =>

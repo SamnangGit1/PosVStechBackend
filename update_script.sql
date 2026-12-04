@@ -1,4 +1,4 @@
-﻿CREATE TABLE IF NOT EXISTS `__EFMigrationsHistory` (
+CREATE TABLE IF NOT EXISTS `__EFMigrationsHistory` (
     `MigrationId` varchar(150) CHARACTER SET utf8mb4 NOT NULL,
     `ProductVersion` varchar(32) CHARACTER SET utf8mb4 NOT NULL,
     CONSTRAINT `PK___EFMigrationsHistory` PRIMARY KEY (`MigrationId`)
@@ -890,6 +890,22 @@ END //
 DELIMITER ;
 CALL MigrationsScript();
 DROP PROCEDURE MigrationsScript;
+
+CREATE TABLE IF NOT EXISTS `salarydetail` (
+    `SalaryDetailID` int NOT NULL AUTO_INCREMENT,
+    `uuid` varchar(100) CHARACTER SET utf8mb4 NOT NULL,
+    `EmployeeID` int NOT NULL,
+    `Bonus` decimal(18,2) NOT NULL DEFAULT 0.00,
+    `Month` int NOT NULL,
+    `Year` int NOT NULL,
+    `SalaryOfMonth` decimal(18,2) NOT NULL DEFAULT 0.00,
+    `TotalSalary` decimal(18,2) NOT NULL DEFAULT 0.00,
+    `Note` longtext CHARACTER SET utf8mb4 NULL,
+    `CreatedDate` datetime(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+    `UpdatedDate` datetime(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
+    CONSTRAINT `PK_salarydetail` PRIMARY KEY (`SalaryDetailID`),
+    CONSTRAINT `FK_salarydetail_staffs_EmployeeID` FOREIGN KEY (`EmployeeID`) REFERENCES `staffs` (`StaffID`) ON DELETE CASCADE
+) CHARACTER SET=utf8mb4;
 
 COMMIT;
 

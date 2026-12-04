@@ -25,6 +25,7 @@ namespace Eletronic_Api.Data
         public DbSet<User> Users { get; set; }
         public DbSet<Userpermission> UserPermissions { get; set; }
         public DbSet<Staff> staffs { get; set; }
+        public DbSet<SalaryDetail> SalaryDetails { get; set; }
         public DbSet<OpeningCash> OpeningCashes { get; set; }
         public DbSet<CashSession> CashSessions { get; set; }
         public DbSet<LoginSession> LoginSessions { get; set; }
@@ -161,6 +162,16 @@ namespace Eletronic_Api.Data
                 .WithMany(ls => ls.Activities)
                 .HasForeignKey(la => la.LoginSessionID)
                 .OnDelete(DeleteBehavior.SetNull);
+
+            modelBuilder.Entity<SalaryDetail>(entity =>
+            {
+                entity.ToTable("salarydetail");
+                entity.HasKey(s => s.SalaryDetailID);
+                entity.HasOne(s => s.Employee)
+                      .WithMany()
+                      .HasForeignKey(s => s.EmployeeID)
+                      .OnDelete(DeleteBehavior.Cascade);
+            });
 
         }
     }
